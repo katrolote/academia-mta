@@ -55,14 +55,26 @@ h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.03em; }
 .boton.dorado:hover { background: #d6b04a; }
 
 .seccion { padding-block: 96px 0; }
-.oferta { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; }
+.banda { background: var(--marino); color: var(--blanco); padding-block: 112px; }
+.oferta { display: grid; grid-template-columns: 1.3fr 1fr; gap: 72px; }
+.oferta h2 { font: 400 14px/1.5 var(--mono); letter-spacing: .071em; text-transform: uppercase; color: var(--dorado); }
+
+.metodo { position: relative; overflow: hidden; padding-block: 128px 144px; }
+.metodo .ancho { position: relative; }
+.escudo-gigante { position: absolute; top: -90px; right: -14%; width: max(760px, 62vw); max-width: none; height: auto; opacity: .6; }
+.pasos { display: grid; gap: 64px; margin-top: 72px; max-width: 620px; }
+.paso h3 { font-size: clamp(40px, 5vw, 60px); line-height: 1; letter-spacing: -.06em; }
+.paso p { margin-top: 14px; font-size: 19px; color: var(--suave); }
+.paso .momento { margin: 0 0 14px; font: 400 14px/1.5 var(--mono); letter-spacing: .071em; text-transform: uppercase; color: var(--marino); }
+
 .lista, .tarjetas { list-style: none; padding: 0; margin-top: 32px; }
+.lista { margin-top: 20px; }
 .lista, .lista li { --linea: 1; position: relative; }
-.lista::before, .lista li::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--borde); transform: scaleX(var(--linea, 1)); transform-origin: left; }
+.lista::before, .lista li::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: rgb(200 160 54 / .45); transform: scaleX(var(--linea, 1)); transform-origin: left; }
 .lista::before { top: 0; }
 .lista li::after { bottom: 0; }
 .lista li > span { display: block; }
-.lista li { padding-block: 18px; overflow: hidden; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.25; letter-spacing: -.04em; }
+.lista li { padding-block: 18px; overflow: hidden; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.2; letter-spacing: -.04em; }
 
 .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 24px; }
 .tarjeta { background: var(--blanco); border: 1px solid var(--borde); border-radius: 6px; overflow: hidden; }
@@ -93,13 +105,17 @@ footer em { color: var(--dorado); font-style: normal; }
   .portada { grid-template-columns: 1fr; gap: 40px; padding-block: 32px 56px; }
   .escudo-lejos { width: 180px; justify-self: start; }
   .acciones .boton { width: 100%; }
-  .oferta { grid-template-columns: 1fr; }
+  .oferta { grid-template-columns: 1fr; gap: 64px; }
+  .banda { padding-block: 72px; }
+  .metodo { padding-block: 80px 96px; }
+  .escudo-gigante { top: 40px; right: -400px; width: 620px; opacity: .28; }
+  .pasos { margin-top: 48px; gap: 56px; }
   .seccion { padding-top: 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (min-width: 721px) {
   html { scroll-padding-top: 96px; }
-  .oferta > section { scroll-margin-top: 32px; }
+  .oferta > section { scroll-margin-top: 56px; }
   #equipo { scroll-margin-top: -56px; }
   .tarjetas { grid-template-columns: repeat(3, 1fr); }
   header { position: sticky; top: 0; z-index: 2; background: var(--crema); border-bottom: 1px solid var(--borde); }

@@ -10,6 +10,10 @@ if (window.gsap) {
   // sentido: 1 = entra desde abajo (al bajar), -1 = entra desde arriba (al subir).
   function enDosSentidos(elementos, ocultar, mostrar) {
     const ocultos = new Map();
+    const enPantalla = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < innerHeight && r.bottom > 0;
+    };
     const esconder = (grupo, sentido) => grupo.forEach((el) => {
       ocultos.set(el, sentido);
       ocultar(el, sentido);
@@ -28,19 +32,18 @@ if (window.gsap) {
     });
     ScrollTrigger.batch(elementos, {
       start: "top bottom", end: "bottom top",
-      onLeave: (g) => esconder(g, -1),
-      onLeaveBack: (g) => esconder(g, 1),
+      // El aviso llega agrupado y algo tarde: si el elemento ya volvió, no se oculta.
+      onLeave: (g) => esconder(g.filter((el) => !enPantalla(el)), -1),
+      onLeaveBack: (g) => esconder(g.filter((el) => !enPantalla(el)), 1),
     });
 
-    // Repaso al detenerse: tras un salto rápido, nada visible queda oculto.
-    const repasar = () => revelar([...ocultos.keys()].filter((el) => {
-      const r = el.getBoundingClientRect();
-      return r.top < innerHeight && r.bottom > 0;
-    }));
-    ScrollTrigger.addEventListener("scrollEnd", repasar);
+    // Repaso al detenerse o recalcular: nada visible queda oculto.
+    const repasar = () => revelar([...ocultos.keys()].filter(enPantalla));
+    const avisos = ["scrollEnd", "refresh"];
+    avisos.forEach((aviso) => ScrollTrigger.addEventListener(aviso, repasar));
     return {
       sentido: (el) => ocultos.get(el),
-      quitar: () => ScrollTrigger.removeEventListener("scrollEnd", repasar),
+      quitar: () => avisos.forEach((aviso) => ScrollTrigger.removeEventListener(aviso, repasar)),
     };
   }
 
@@ -94,7 +97,7 @@ if (window.gsap) {
 
       // 3. Títulos: suben (o bajan) línea por línea.
       const lineas = new Map();
-      const titulos = gsap.utils.toArray("h1, h2");
+      const titulos = gsap.utils.toArray("h1, h2, .paso h3");
       let controlTitulos;
       titulos.forEach((titulo) => SplitText.create(titulo, {
         type: "lines",
@@ -149,7 +152,7 @@ if (window.gsap) {
       }
 
       // 6. Frase de portada, nombres del equipo y contacto: movimiento corto.
-      const suaves = gsap.utils.toArray(".portada p, .tarjeta h3, .correo, footer p");
+      const suaves = gsap.utils.toArray(".portada p, .paso p, .tarjeta h3, .correo, footer p");
       const controlSuaves = enDosSentidos(suaves,
         (el, sentido) => gsap.set(el, { opacity: 0, y: 16 * sentido, overwrite: true }),
         (grupo) => gsap.to(grupo, {
